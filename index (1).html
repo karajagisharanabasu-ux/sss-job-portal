@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SSS Job Portal — Sarkari Naukri Updates</title>
+<meta name="description" content="SSS Job Portal: latest Indian government job notifications, results, admit cards, answer keys and syllabus updates, collected live from public job feeds.">
+<style>
+  :root{
+    --bg:#f4f6fb; --card:#ffffff; --ink:#101828; --muted:#5b6478;
+    --line:#e2e6ef; --brand:#123a8a; --brand-2:#1f5fd6; --accent:#e8660c;
+    --ok:#0f7b47; --warn:#b5341a; --chip:#eef2fb; --shadow:0 1px 2px rgba(16,24,40,.06),0 8px 24px rgba(16,24,40,.06);
+  }
+  html[data-theme="dark"]{
+    --bg:#0d1220; --card:#151c2e; --ink:#eef1f7; --muted:#9aa5bd;
+    --line:#25304a; --brand:#7aa2f7; --brand-2:#4f86f7; --accent:#ff9a4d;
+    --ok:#4ade80; --warn:#ff7a5c; --chip:#1c2438; --shadow:0 1px 2px rgba(0,0,0,.4);
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Segoe UI",system-ui,-apple-system,"Noto Sans",Roboto,Arial,sans-serif;
+    line-height:1.5; -webkit-text-size-adjust:100%;
+  }
+  a{color:inherit}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+
+  /* ---------- header ---------- */
+  header.site{
+    background:linear-gradient(135deg,#0f2f72,#1f5fd6 60%,#2f7de0);
+    color:#fff; padding:14px 0 18px;
+  }
+  html[data-theme="dark"] header.site{background:linear-gradient(135deg,#101a33,#1b3a75)}
+  .bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .logo{
+    width:44px;height:44px;border-radius:12px;background:#fff;color:#123a8a;
+    display:grid;place-items:center;font-weight:800;font-size:17px;letter-spacing:.5px;flex:none;
+  }
+  .brand{font-size:19px;font-weight:800;line-height:1.15;margin:0}
+  .brand small{display:block;font-weight:500;font-size:12.5px;opacity:.9;letter-spacing:.2px}
+  .bar .spacer{flex:1}
+  .ghost{
+    background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);color:#fff;
+    border-radius:10px;padding:8px 12px;font-size:13px;font-weight:600;cursor:pointer;
+  }
+  .ghost:hover{background:rgba(255,255,255,.24)}
+  .searchrow{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+  .searchbox{
+    flex:1 1 260px;display:flex;align-items:center;gap:8px;background:#fff;border-radius:12px;
+    padding:10px 12px;box-shadow:var(--shadow);
+  }
+  .searchbox input{
+    border:0;outline:0;font-size:15px;width:100%;color:#101828;background:transparent;
+  }
+  .searchbox svg{flex:none;opacity:.5}
+  .btn-primary{
+    background:var(--accent);border:0;color:#fff;font-weight:700;font-size:14px;
+    padding:11px 16px;border-radius:12px;cursor:pointer;box-shadow:var(--shadow);
+  }
+  .btn-primary:disabled{opacity:.6;cursor:progress}
+  .livebar{display:flex;gap:10px;align-items:center;font-size:12.5px;opacity:.95;margin-top:10px;flex-wrap:wrap}
+  @media(max-width:560px){
+    .searchrow .btn-primary{flex:1 1 100%}
+    .bar .ghost{margin-left:auto;padding:7px 10px;font-size:12px}
+    .brand{font-size:17px}
+  }
+  :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .dot{width:8px;height:8px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 3px rgba(74,222,128,.25);flex:none}
+  .dot.warn{background:#ffb020;box-shadow:0 0 0 3px rgba(255,176,32,.25)}
+
+  /* ---------- filters ---------- */
+  .panel{
+    background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:12px;margin-top:-10px;position:relative;box-shadow:var(--shadow);
+  }
+  .chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}
+  .chip{
+    white-space:nowrap;border:1px solid var(--line);background:var(--chip);color:var(--ink);
+    border-radius:999px;padding:7px 13px;font-size:13px;font-weight:600;cursor:pointer;
+  }
+  .chip[aria-pressed="true"]{background:var(--brand-2);border-color:var(--brand-2);color:#fff}
+  .selects{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+  select{
+    flex:1 1 160px;min-width:0;padding:9px 10px;border-radius:10px;border:1px solid var(--line);
+    background:var(--card);color:var(--ink);font-size:13.5px;font-weight:600;
+  }
+
+  /* ---------- list ---------- */
+  .meta{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:16px 2px 10px;font-size:13px;color:var(--muted);flex-wrap:wrap}
+  .grid{display:grid;gap:12px;grid-template-columns:1fr}
+  @media(min-width:720px){.grid{grid-template-columns:1fr 1fr}}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;
+    box-shadow:var(--shadow);display:flex;flex-direction:column;gap:8px;
+  }
+  .card h3{margin:0;font-size:15.5px;line-height:1.35;font-weight:700}
+  .card h3 a{text-decoration:none}
+  .card h3 a:hover{color:var(--brand-2);text-decoration:underline}
+  .tags{display:flex;gap:6px;flex-wrap:wrap}
+  .tag{
+    font-size:11px;font-weight:700;letter-spacing:.2px;text-transform:uppercase;
+    padding:3px 8px;border-radius:6px;background:var(--chip);color:var(--muted);
+  }
+  .tag.cat{background:rgba(31,95,214,.12);color:var(--brand-2)}
+  .tag.soon{background:rgba(232,102,12,.14);color:var(--accent)}
+  .tag.ok{background:rgba(15,123,71,.12);color:var(--ok)}
+  .rows{font-size:12.8px;color:var(--muted);display:grid;gap:3px}
+  .rows b{color:var(--ink);font-weight:600}
+  .actions{display:flex;gap:8px;margin-top:auto;padding-top:4px;flex-wrap:wrap}
+  .btn{
+    border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:9px;
+    padding:8px 11px;font-size:12.8px;font-weight:700;cursor:pointer;text-decoration:none;
+    display:inline-flex;align-items:center;gap:6px;
+  }
+  .btn.apply{background:var(--brand-2);border-color:var(--brand-2);color:#fff}
+  .btn.on{background:rgba(232,102,12,.14);border-color:var(--accent);color:var(--accent)}
+  .empty,.errorbox{
+    background:var(--card);border:1px dashed var(--line);border-radius:14px;padding:26px 18px;
+    text-align:center;color:var(--muted);font-size:14px;
+  }
+  .errorbox{border-style:solid;border-color:var(--warn);color:var(--warn);text-align:left}
+  .errorbox code{font-size:12px;word-break:break-all}
+  .skeleton{height:104px;border-radius:14px;background:linear-gradient(90deg,var(--chip),var(--line),var(--chip));background-size:200% 100%;animation:sk 1.2s infinite}
+  @keyframes sk{0%{background-position:200% 0}100%{background-position:-200% 0}}
+
+  /* ---------- footer ---------- */
+  footer.site{margin:26px 0 30px;font-size:12.4px;color:var(--muted)}
+  footer.site .box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+  footer.site p{margin:0 0 8px}
+  footer.site p:last-child{margin:0}
+  .stamp{opacity:.8;font-variant-numeric:tabular-nums}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <div class="bar">
+      <div class="logo" aria-hidden="true">SSS</div>
+      <div>
+        <h1 class="brand">SSS Job Portal <small>Sarkari naukri · results · admit cards · answer keys</small></h1>
+      </div>
+      <div class="spacer"></div>
+      <button class="ghost" id="themeBtn" type="button" title="Switch light / dark">Dark mode</button>
+    </div>
+
+    <div class="searchrow">
+      <label class="searchbox" for="q">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input id="q" type="search" placeholder="Search: SSC, RRB, police, teacher, engineer…" autocomplete="off">
+      </label>
+      <button class="btn-primary" id="refreshBtn" type="button">Refresh</button>
+    </div>
+
+    <div class="livebar">
+      <span class="dot" id="liveDot"></span>
+      <span id="liveText">Loading live job feeds…</span>
+      <span id="stamp" class="stamp"></span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="panel" aria-label="Filters">
+    <div class="chips" id="catChips" role="group" aria-label="Category"></div>
+    <div class="selects">
+      <select id="stateSel" aria-label="State"></select>
+      <select id="sortSel" aria-label="Sort">
+        <option value="new">Newest first</option>
+        <option value="closing">Closing soon first</option>
+        <option value="az">Title A–Z</option>
+      </select>
+    </div>
+  </section>
+
+  <div class="meta">
+    <span id="countText">Loading…</span>
+    <button class="btn" id="savedBtn" type="button" aria-pressed="false">★ Saved only (0)</button>
+  </div>
+
+  <div id="list" class="grid" aria-live="polite">
+    <div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div>
+  </div>
+  <div id="notice" style="margin-top:12px"></div>
+
+  <footer class="site">
+    <div class="box">
+      <p><b>Disclaimer:</b> SSS Job Portal only collects links from public job feeds. Dates, vacancies and eligibility change often — always confirm on the official notification / government website before paying any fee or applying.</p>
+      <p><b>Sources:</b> <span id="srcList">FreeJobAlert, IndGovtJobs, SarkariMap, Google News</span>. Feed items link back to the original publisher.</p>
+      <p class="stamp">Build v1.0 · 02 Dec 2026 · <span id="renderTime"></span></p>
+    </div>
+  </footer>
+</main>
+
+<script>
+/* =======================================================================
+   SSS Job Portal — single file app
+   Live data: public RSS feeds, read through a CORS-friendly JSON proxy.
+   To add a source, append to SOURCES. Each entry needs name + rss url.
+   ======================================================================= */
+
+const SOURCES = [
+  { name: "FreeJobAlert", rss: "https://www.freejobalert.com/feed/" },
+  { name: "IndGovtJobs",  rss: "https://www.indgovtjobs.in/feeds/posts/default?alt=rss" },
+  { name: "SarkariMap",   rss: "https://sarkarimap.org/rss.xml" },
+  { name: "Google News",  rss: "https://news.google.com/rss/search?q=%22sarkari%20naukri%22%20OR%20%22government%20job%20notification%22&hl=en-IN&gl=IN&ceid=IN:en" }
+];
+
+const CATS = ["All", "Latest Jobs", "Results", "Admit Card", "Answer Key", "Syllabus", "Admission", "Other"];
+
+const STATES = ["All India","Andhra Pradesh","Arunachal Pradesh","Assam","Bihar","Chhattisgarh","Delhi",
+  "Goa","Gujarat","Haryana","Himachal Pradesh","Jammu & Kashmir","Jharkhand","Karnataka","Kerala",
+  "Madhya Pradesh","Maharashtra","Manipur","Meghalaya","Mizoram","Nagaland","Odisha","Puducherry",
+  "Punjab","Rajasthan","Sikkim","Tamil Nadu","Telangana","Tripura","Uttar Pradesh","Uttarakhand","West Bengal"];
+
+/* Demo rows used only when every live feed is unreachable, so the page never
+   looks broken. They are clearly labelled as sample data in the notice box. */
+const FALLBACK = [
+  { title: "SSC CGL 2027 — Combined Graduate Level Examination notification", link: "https://ssc.gov.in/", source: "Sample", pub: "2026-11-29", last: "2026-12-24", cat: "Latest Jobs", state: "All India" },
+  { title: "RRB NTPC Graduate Level — 8,500 posts, online application", link: "https://www.rrbcdg.gov.in/", source: "Sample", pub: "2026-11-27", last: "2026-12-18", cat: "Latest Jobs", state: "All India" },
+  { title: "IBPS PO XV — prelims result declared", link: "https://www.ibps.in/", source: "Sample", pub: "2026-11-25", last: "", cat: "Results", state: "All India" },
+  { title: "Karnataka KPSC FDA / SDA admit card released", link: "https://kpsc.kar.nic.in/", source: "Sample", pub: "2026-11-24", last: "", cat: "Admit Card", state: "Karnataka" },
+  { title: "UP Police Constable 2026 — answer key and objection window", link: "https://uppbpb.gov.in/", source: "Sample", pub: "2026-11-22", last: "2026-12-06", cat: "Answer Key", state: "Uttar Pradesh" },
+  { title: "SBI Clerk Mains syllabus and exam pattern 2026", link: "https://sbi.co.in/careers", source: "Sample", pub: "2026-11-20", last: "", cat: "Syllabus", state: "All India" }
+];
+
+const PROXIES = [
+  (u) => "https://api.rss2json.com/v1/api.json?count=60&rss_url=" + encodeURIComponent(u),
+  (u) => "https://api.allorigins.win/raw?url=" + encodeURIComponent(u),
+  (u) => "https://corsproxy.io/?url=" + encodeURIComponent(u)
+];
+
+const state = { items: [], cat: "All", q: "", state: "All India", sort: "new", savedOnly: false, saved: new Set() };
+const $ = (id) => document.getElementById(id);
+
+/* ---------------- persistence ---------------- */
+try { state.saved = new Set(JSON.parse(localStorage.getItem("sss_saved") || "[]")); } catch (e) {}
+try { const t = localStorage.getItem("sss_theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+function persistSaved() { try { localStorage.setItem("sss_saved", JSON.stringify([...state.saved])); } catch (e) {} }
+
+/* ---------------- helpers ---------------- */
+const MONTHS = { jan:0,feb:1,mar:2,apr:3,may:4,jun:5,jul:6,aug:7,sep:8,oct:9,nov:10,dec:11 };
+
+function stripHtml(s) {
+  return (s || "").replace(/<[^>]*>/g, " ").replace(/&nbsp;/g, " ").replace(/&amp;/g, "&")
+    .replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">")
+    .replace(/\s+/g, " ").trim();
+}
+
+function parseDate(s) {
+  if (!s) return null;
+  const d = new Date(s);
+  if (!isNaN(d)) return d;
+  const m = String(s).match(/(\d{1,2})[.\-\/ ]([A-Za-z]{3,}|\d{1,2})[.\-\/ ](\d{4})/);
+  if (m) {
+    const mon = isNaN(+m[2]) ? MONTHS[m[2].slice(0, 3).toLowerCase()] : (+m[2] - 1);
+    if (mon !== undefined) return new Date(+m[3], mon, +m[1]);
+  }
+  return null;
+}
+
+function fmtDate(d) {
+  if (!d) return "—";
+  return d.toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" });
+}
+
+function daysLeft(d) {
+  if (!d) return null;
+  const t = new Date(); t.setHours(0, 0, 0, 0);
+  const x = new Date(d); x.setHours(0, 0, 0, 0);
+  return Math.round((x - t) / 86400000);
+}
+
+function detectCategory(text) {
+  const t = text.toLowerCase();
+  if (/\b(admit card|hall ticket|call letter|exam city|intimation slip)\b/.test(t)) return "Admit Card";
+  if (/\b(answer key|objection|response sheet)\b/.test(t)) return "Answer Key";
+  if (/\b(result|merit list|final selection|scorecard|cut ?off)\b/.test(t)) return "Results";
+  if (/\b(syllabus|exam pattern|previous year|question paper)\b/.test(t)) return "Syllabus";
+  if (/\b(admission|entrance|counselling|counseling)\b/.test(t)) return "Admission";
+  if (/\b(recruitment|vacanc|apply online|notification|bharti|bharati|posts?|online form|walk ?in)\b/.test(t)) return "Latest Jobs";
+  return "Other";
+}
+
+function detectState(text) {
+  const t = text.toLowerCase();
+  const map = { "jammu and kashmir": "Jammu & Kashmir", "j&k": "Jammu & Kashmir", "odisha": "Odisha", "orissa": "Odisha", "pondicherry": "Puducherry" };
+  for (const k in map) if (t.includes(k)) return map[k];
+  for (const s of STATES) {
+    if (s === "All India") continue;
+    const base = s.toLowerCase();
+    if (t.includes(base)) return s;
+    const short = base.split(" ")[0];
+    if (short.length > 4 && new RegExp("\\b" + short + "\\b").test(t)) return s;
+  }
+  return "All India";
+}
+
+function detectLastDate(text) {
+  const m = text.match(/(?:last date|apply (?:before|by|on)|closing date|deadline|last day)[^0-9]{0,18}(\d{1,2})[.\-\/ ]([A-Za-z]{3,}|\d{1,2})[.\-\/ ](\d{4})/i);
+  return m ? parseDate(m[1] + " " + m[2] + " " + m[3]) : null;
+}
+
+/* ---------------- fetching ---------------- */
+async function getText(url, ms) {
+  const ctl = new AbortController();
+  const t = setTimeout(() => ctl.abort(), ms || 12000);
+  try {
+    const r = await fetch(url, { signal: ctl.signal, cache: "no-store" });
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    return await r.text();
+  } finally { clearTimeout(t); }
+}
+
+function itemsFromRss2Json(raw) {
+  const j = JSON.parse(raw);
+  if (!j || j.status === "error" || !Array.isArray(j.items)) throw new Error((j && j.message) || "bad rss2json payload");
+  return j.items.map((it) => ({ title: it.title, link: it.link, pub: it.pubDate, desc: it.description || it.content || "" }));
+}
+
+function itemsFromXml(raw) {
+  const doc = new DOMParser().parseFromString(raw, "text/xml");
+  if (doc.querySelector("parsererror")) throw new Error("invalid XML");
+  return [...doc.querySelectorAll("item, entry")].map((n) => {
+    const g = (tag) => (n.querySelector(tag) ? n.querySelector(tag).textContent : "");
+    let link = g("link");
+    if (!link) { const a = n.querySelector("link[href]"); link = a ? a.getAttribute("href") : ""; }
+    return { title: g("title"), link: link, pub: g("pubDate") || g("updated") || g("published"), desc: g("description") || g("summary") || g("content") };
+  });
+}
+
+async function loadSource(src) {
+  let lastErr = null;
+  for (let i = 0; i < PROXIES.length; i++) {
+    try {
+      const raw = await getText(PROXIES[i](src.rss), 12000);
+      const items = i === 0 ? itemsFromRss2Json(raw) : itemsFromXml(raw);
+      if (!items.length) throw new Error("feed returned 0 items");
+      return items.map((it) => normalise(it, src.name)).filter(Boolean);
+    } catch (e) { lastErr = e; }
+  }
+  throw lastErr || new Error("unreachable");
+}
+
+function normalise(it, sourceName) {
+  const title = stripHtml(it.title);
+  if (!title || !it.link) return null;
+  const blob = title + " " + stripHtml(it.desc).slice(0, 300);
+  return {
+    title,
+    link: it.link,
+    source: sourceName,
+    pub: parseDate(it.pub),
+    last: detectLastDate(blob),
+    cat: detectCategory(blob),
+    state: detectState(title) !== "All India" ? detectState(title) : detectState(blob)
+  };
+}
+
+async function loadAll() {
+  $("refreshBtn").disabled = true;
+  $("liveText").textContent = "Loading live job feeds…";
+  $("liveDot").classList.remove("warn");
+
+  const results = await Promise.allSettled(SOURCES.map(loadSource));
+  const ok = [];
+  const failed = [];
+  results.forEach((r, i) => {
+    if (r.status === "fulfilled") ok.push({ name: SOURCES[i].name, n: r.value.length }), state.items.push(...r.value);
+    else failed.push({ name: SOURCES[i].name, msg: (r.reason && r.reason.message) || "failed" });
+  });
+
+  // de-duplicate by link, keep newest copy
+  const seen = new Map();
+  for (const it of state.items) if (!seen.has(it.link)) seen.set(it.link, it);
+  state.items = [...seen.values()];
+
+  const now = new Date();
+  $("renderTime").textContent = "rendered " + now.toLocaleString("en-IN", { hour12: false });
+  $("stamp").textContent = "· updated " + now.toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" });
+  $("refreshBtn").disabled = false;
+
+  if (ok.length) {
+    $("liveText").textContent = "Live · " + state.items.length + " updates from " + ok.map((o) => o.name).join(", ");
+    $("srcList").textContent = ok.map((o) => o.name).join(", ");
+    $("liveDot").classList.remove("warn");
+    showFailures(failed, false);
+  } else {
+    state.items = FALLBACK.map((f) => ({
+      title: f.title, link: f.link, source: f.source,
+      pub: parseDate(f.pub), last: parseDate(f.last), cat: f.cat, state: f.state
+    }));
+    $("liveDot").classList.add("warn");
+    $("liveText").textContent = "Live feeds unreachable — showing sample data";
+    showFailures(failed, true);
+  }
+  render();
+}
+
+function showFailures(failed, allDown) {
+  const box = $("notice");
+  if (!failed.length) { box.innerHTML = ""; return; }
+  const rows = failed.map((f) => "<li><b>" + esc(f.name) + "</b> — <code>" + esc(f.msg) + "</code></li>").join("");
+  box.innerHTML =
+    '<div class="errorbox"><b>' + (allDown ? "No live feed could be reached." : "Some sources did not load.") + "</b>" +
+    "<ul style='margin:6px 0 0 18px;padding:0'>" + rows + "</ul>" +
+    '<div style="margin-top:8px;color:var(--muted)">' +
+    (allDown ? "Sample rows are shown below so the page still works. " : "") +
+    "A feed proxy can be rate-limited or blocked. Press Refresh after a minute, or open the file through a local server (see the README)." +
+    "</div></div>";
+}
+
+/* ---------------- rendering ---------------- */
+function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
+
+function visible() {
+  const q = state.q.trim().toLowerCase();
+  let list = state.items.filter((it) => {
+    if (state.cat !== "All" && it.cat !== state.cat) return false;
+    if (state.state !== "All India" && it.state !== state.state) return false;
+    if (state.savedOnly && !state.saved.has(it.link)) return false;
+    if (q && !(it.title + " " + it.source + " " + it.state).toLowerCase().includes(q)) return false;
+    return true;
+  });
+  const ts = (d) => (d ? d.getTime() : 0);
+  if (state.sort === "new") list.sort((a, b) => ts(b.pub) - ts(a.pub));
+  if (state.sort === "az") list.sort((a, b) => a.title.localeCompare(b.title));
+  if (state.sort === "closing") list.sort((a, b) => {
+    const av = a.last ? daysLeft(a.last) : 9999, bv = b.last ? daysLeft(b.last) : 9999;
+    return av - bv;
+  });
+  return list;
+}
+
+function card(it) {
+  const dl = it.last ? daysLeft(it.last) : null;
+  let soon = "";
+  if (dl !== null && dl >= 0 && dl <= 7) soon = '<span class="tag soon">' + (dl === 0 ? "Closes today" : "Closes in " + dl + "d") + "</span>";
+  else if (dl !== null && dl < 0) soon = '<span class="tag">Closed</span>';
+  const saved = state.saved.has(it.link);
+  return '<article class="card">' +
+    "<h3><a href='" + esc(it.link) + "' target='_blank' rel='noopener noreferrer'>" + esc(it.title) + "</a></h3>" +
+    '<div class="tags"><span class="tag cat">' + esc(it.cat) + "</span>" +
+    (it.state !== "All India" ? '<span class="tag">' + esc(it.state) + "</span>" : "") +
+    '<span class="tag ok">' + esc(it.source) + "</span>" + soon + "</div>" +
+    '<div class="rows"><div>Posted: <b>' + fmtDate(it.pub) + "</b></div>" +
+    (it.last ? "<div>Last date: <b>" + fmtDate(it.last) + "</b></div>" : "") + "</div>" +
+    '<div class="actions">' +
+    '<a class="btn apply" href="' + esc(it.link) + '\' target="_blank" rel="noopener noreferrer">View notification</a>' +
+    '<button class="btn ' + (saved ? "on" : "") + '" data-save="' + esc(it.link) + '" type="button" aria-pressed="' + saved + '">' + (saved ? "★ Saved" : "☆ Save") + "</button>" +
+    '<button class="btn" data-share="' + esc(it.link) + '" type="button">Share</button>' +
+    "</div></article>";
+}
+
+function render() {
+  const list = visible();
+  $("countText").textContent = list.length + " update" + (list.length === 1 ? "" : "s") + " · " + state.items.length + " total";
+  $("savedBtn").textContent = "★ Saved only (" + state.saved.size + ")";
+  $("savedBtn").setAttribute("aria-pressed", state.savedOnly);
+
+  const el = $("list");
+  if (!list.length) {
+    el.innerHTML = '<div class="empty" style="grid-column:1/-1">No updates match these filters.<br>Try "All" category, All India, or clear the search.</div>';
+    return;
+  }
+  el.innerHTML = list.slice(0, 120).map(card).join("");
+}
+
+/* ---------------- wiring ---------------- */
+function buildChips() {
+  $("catChips").innerHTML = CATS.map((c) =>
+    '<button class="chip" type="button" data-cat="' + c + '" aria-pressed="' + (c === state.cat) + '">' + c + "</button>").join("");
+}
+function buildStates() {
+  $("stateSel").innerHTML = STATES.map((s) => '<option value="' + s + '">' + (s === "All India" ? "All states" : s) + "</option>").join("");
+}
+
+let searchTimer = null;
+document.addEventListener("input", (e) => {
+  if (e.target.id === "q") {
+    clearTimeout(searchTimer);
+    const v = e.target.value;
+    searchTimer = setTimeout(() => { state.q = v; render(); }, 160);
+  }
+});
+
+document.addEventListener("change", (e) => {
+  if (e.target.id === "stateSel") { state.state = e.target.value; render(); }
+  if (e.target.id === "sortSel") { state.sort = e.target.value; render(); }
+});
+
+document.addEventListener("click", (e) => {
+  const chip = e.target.closest("[data-cat]");
+  if (chip) {
+    state.cat = chip.dataset.cat;
+    [...document.querySelectorAll("[data-cat]")].forEach((b) => b.setAttribute("aria-pressed", b === chip));
+    render();
+    return;
+  }
+  const save = e.target.closest("[data-save]");
+  if (save) {
+    const link = save.dataset.save;
+    if (state.saved.has(link)) state.saved.delete(link); else state.saved.add(link);
+    persistSaved();
+    render();
+    return;
+  }
+  const share = e.target.closest("[data-share]");
+  if (share) {
+    const item = state.items.find((i) => i.link === share.dataset.share);
+    const text = item ? item.title + " — " + item.link : share.dataset.share;
+    if (navigator.share) navigator.share({ title: "SSS Job Portal", text, url: item ? item.link : "" }).catch(() => {});
+    else window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank", "noopener");
+  }
+});
+
+$("savedBtn").addEventListener("click", () => { state.savedOnly = !state.savedOnly; render(); });
+$("refreshBtn").addEventListener("click", () => { state.items = []; loadAll(); });
+$("themeBtn").addEventListener("click", () => {
+  const dark = document.documentElement.dataset.theme === "dark";
+  document.documentElement.dataset.theme = dark ? "light" : "dark";
+  $("themeBtn").textContent = dark ? "Dark mode" : "Light mode";
+  try { localStorage.setItem("sss_theme", document.documentElement.dataset.theme); } catch (e) {}
+});
+
+buildChips();
+buildStates();
+$("themeBtn").textContent = document.documentElement.dataset.theme === "dark" ? "Light mode" : "Dark mode";
+loadAll();
+setInterval(() => { state.items = []; loadAll(); }, 30 * 60 * 1000);
+</script>
+</body>
+</html>
